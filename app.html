@@ -1043,7 +1043,7 @@ function _sesionVencida(){_sessBorrar();try{logout();}catch(e){}_mostrarToastErr
 function _chkSess(j){if(j&&j.code==='SESSION')_sesionVencida();return j;}
 // Equipo de inspectores: lo entrega el backend después del login (no va escrito acá).
 let INSP_MAILS={},INSP_PUEDE_CAMBIAR_ESTADO=[],INSP_VOZ=[],INSP_DIRECTA='',_equipoProm=null;
-// Mismo inspector aunque cambien mayúsculas o tildes ("Matías" = "MATIAS")
+// Mismo inspector aunque cambien mayúsculas o tildes
 const _normInsp=n=>String(n||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const mismoInsp=(x,y)=>_normInsp(x)===_normInsp(y);
 function mailInsp(n){var k=Object.keys(INSP_MAILS).find(function(x){return mismoInsp(x,n);});return k?INSP_MAILS[k]:'';}
