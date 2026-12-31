@@ -1,11 +1,11 @@
 // ── Service Worker — Estudio Patitucci ──────────────────────────────────────
-const CACHE_NAME = 'ep-v27';
+const CACHE_NAME = 'ep-v28';
 
 const STATIC_ASSETS = [
   './styles.css',
   './data-piezas.js',
   './hero-bg.jpg',
-  './index.html',
+  './app.html',
   './manifest.json',
   './icon.svg',
   'https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap',
@@ -18,7 +18,7 @@ const STATIC_ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      const critical = ['./index.html', './manifest.json', './icon.svg'];
+      const critical = ['./app.html', './manifest.json', './icon.svg'];
       return cache.addAll(critical).then(() => {
         STATIC_ASSETS.filter(u => !critical.includes(u)).forEach(url => {
           cache.add(url).catch(() => {});
@@ -64,7 +64,7 @@ self.addEventListener('fetch', event => {
         const clone = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
         return response;
-      }).catch(() => caches.match('./index.html'))
+      }).catch(() => caches.match(event.request).then(c => c || caches.match('./app.html')))
     );
     return;
   }
